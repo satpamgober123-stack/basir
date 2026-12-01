@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Bot • Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark small">A</span><span>Atlas<span class="brand-light">Bot</span></span></a>
+      <div class="side-label">MENU UTAMA</div>
+      <a class="nav-item active" href="/"><span>▦</span> Overview</a>
+      <a class="nav-item disabled" href="#" title="Segera hadir"><span>◉</span> Server</a>
+      <a class="nav-item disabled" href="#" title="Segera hadir"><span>♙</span> Pengguna</a>
+      <a class="nav-item disabled" href="#" title="Segera hadir"><span>✧</span> AI Usage</a>
+      <div class="side-label second">PREFERENSI</div>
+      <a class="nav-item disabled" href="#" title="Segera hadir"><span>⚙</span> Pengaturan</a>
+      <div class="sidebar-bottom">
+        <div class="admin-chip"><div class="avatar">AD</div><div><b>Administrator</b><small>Atlas Bot Panel</small></div></div>
+        <form action="{{ url_for('logout') }}" method="post"><button class="logout" type="submit">Keluar ↗</button></form>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1>Dashboard</h1></div>
+        <div class="top-right"><span class="status-dot"></span><span>Panel aktif</span><span class="top-avatar">A</span></div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow">CONTROL CENTER</p><h2>Halo, Admin 👋</h2><p>Pantau dan kelola ekosistem Atlas Bot dari satu tempat.</p></div>
+        <div class="welcome-orb">A</div>
+      </section>
+
+      <div class="section-heading"><div><h3>Ringkasan bot</h3><p>Gambaran umum aktivitas Atlas Bot.</p></div><span class="tag">PREVIEW MODE</span></div>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Server terhubung</span><span class="stat-icon">▦</span></div><strong>{{ stats.servers }}</strong><small>Menunggu integrasi bot</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Total pengguna</span><span class="stat-icon">♙</span></div><strong>{{ stats.users }}</strong><small>Menunggu integrasi bot</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pesan diproses</span><span class="stat-icon">↗</span></div><strong>{{ stats.messages }}</strong><small>Menunggu integrasi bot</small></article>
+        <article class="stat-card"><div class="stat-top"><span>AI requests tersisa</span><span class="stat-icon">✧</span></div><strong>{{ stats.requests_left }}</strong><small>Data Groq belum terhubung</small></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Status layanan</h3><p>Status tampilan dashboard saat ini.</p></div><span class="pill pending">Belum terhubung</span></div>
+          <div class="service-row"><div class="service-icon">A</div><div class="service-info"><b>Atlas Bot</b><small>Discord AI Assistant</small></div><span class="service-state"><i></i> Menunggu koneksi</span></div>
+          <div class="service-row"><div class="service-icon purple">✧</div><div class="service-info"><b>Groq API</b><small>openai/gpt-oss-120b</small></div><span class="service-state muted-state">Belum dicek</span></div>
+          <div class="notice">Dashboard sudah memiliki fondasi login dan tampilan. Tahap berikutnya adalah menghubungkan data bot agar statistik tampil secara real-time.</div>
+        </section>
+        <section class="panel quick-panel">
+          <div class="panel-heading"><div><h3>Informasi sistem</h3><p>Konfigurasi awal proyek.</p></div></div>
+          <div class="info-line"><span>Nama proyek</span><b>Atlas Bot</b></div>
+          <div class="info-line"><span>Framework</span><b>Flask</b></div>
+          <div class="info-line"><span>AI provider</span><b>Groq</b></div>
+          <div class="info-line"><span>Model</span><b>GPT-OSS 120B</b></div>
+          <div class="info-line"><span>Mode</span><b class="mode">Preview</b></div>
+        </section>
+      </div>
+      <footer>ATLAS BOT DASHBOARD <span>•</span> BUILD 0.1.0</footer>
+    </main>
+  </div>
+</body>
+</html>
